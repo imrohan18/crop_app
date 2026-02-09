@@ -50,6 +50,10 @@ class ProfileScreen extends StatelessWidget {
               // Profile Options List
               _buildProfileOption(context, "Edit Profile", Icons.edit),
               _buildProfileOption(context, "Farm Details", Icons.landscape),
+              _buildProfileOption(context, "Settings", Icons.settings, onTap: () {
+                 // Navigate to settings if it exists, or show snackbar
+                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Settings coming soon")));
+              }),
               _buildProfileOption(context, "Help & Support", Icons.help_outline),
               
               const SizedBox(height: 40),
@@ -86,7 +90,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileOption(BuildContext context, String title, IconData icon) {
+  Widget _buildProfileOption(BuildContext context, String title, IconData icon, {VoidCallback? onTap}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -107,9 +111,7 @@ class ProfileScreen extends StatelessWidget {
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
         ),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
-        onTap: () {
-          // Placeholder
-        },
+        onTap: onTap ?? () {},
       ),
     );
   }
