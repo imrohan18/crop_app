@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class AppTheme {
   // GreenField Color Palette
@@ -9,6 +10,33 @@ class AppTheme {
   static const Color warmWhite = Color(0xFFFDFCF5); // Background
   static const Color darkText = Color(0xFF1B1B1B); // High contrast text
   static const Color lightText = Color(0xFFF5F5F5); // Text on dark bg
+  
+  // Additional modern colors
+  static const Color skyBlue = Color(0xFF87CEEB);
+  static const Color sunsetOrange = Color(0xFFFF6B35);
+  static const Color lavender = Color(0xFFE6E6FA);
+  static const Color mintGreen = Color(0xFF98FB98);
+
+  // Font families
+  static TextStyle get headingFont => GoogleFonts.poppins(
+    fontWeight: FontWeight.bold,
+    letterSpacing: -0.5,
+  );
+  
+  static TextStyle get bodyFont => GoogleFonts.inter(
+    fontWeight: FontWeight.normal,
+    letterSpacing: 0.25,
+  );
+  
+  static TextStyle get buttonFont => GoogleFonts.roboto(
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0.5,
+  );
+  
+  static TextStyle get displayFont => GoogleFonts.playfairDisplay(
+    fontWeight: FontWeight.bold,
+    letterSpacing: -1.0,
+  );
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -25,34 +53,59 @@ class AppTheme {
         onSurface: darkText,
       ),
       
-      // Typography
-      textTheme: GoogleFonts.poppinsTextTheme().copyWith(
-        displayLarge: GoogleFonts.poppins(
+      // Typography with advanced fonts
+      textTheme: TextTheme(
+        displayLarge: displayFont.copyWith(
+          fontSize: 48,
+          color: leafGreen,
+          height: 1.1,
+        ),
+        displayMedium: displayFont.copyWith(
+          fontSize: 36,
+          color: soilBrown,
+          height: 1.2,
+        ),
+        headlineLarge: headingFont.copyWith(
           fontSize: 32,
-          fontWeight: FontWeight.bold,
           color: leafGreen,
         ),
-        headlineMedium: GoogleFonts.poppins(
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
+        headlineMedium: headingFont.copyWith(
+          fontSize: 28,
           color: soilBrown,
         ),
-        titleLarge: GoogleFonts.poppins(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
+        headlineSmall: headingFont.copyWith(
+          fontSize: 24,
           color: darkText,
         ),
-        bodyLarge: GoogleFonts.poppins(
-          fontSize: 18, // Larger for readability
+        titleLarge: headingFont.copyWith(
+          fontSize: 22,
           color: darkText,
         ),
-        bodyMedium: GoogleFonts.poppins(
+        titleMedium: headingFont.copyWith(
+          fontSize: 18,
+          color: darkText,
+        ),
+        bodyLarge: bodyFont.copyWith(
+          fontSize: 18,
+          color: darkText,
+          height: 1.5,
+        ),
+        bodyMedium: bodyFont.copyWith(
           fontSize: 16,
           color: darkText,
+          height: 1.5,
         ),
-        labelLarge: GoogleFonts.poppins( // Button text
+        bodySmall: bodyFont.copyWith(
+          fontSize: 14,
+          color: darkText.withOpacity(0.8),
+        ),
+        labelLarge: buttonFont.copyWith(
           fontSize: 18,
-          fontWeight: FontWeight.bold,
+          color: Colors.white,
+          letterSpacing: 1.2,
+        ),
+        labelMedium: buttonFont.copyWith(
+          fontSize: 16,
           color: Colors.white,
         ),
       ),
@@ -70,19 +123,47 @@ class AppTheme {
         ),
       ),
 
-      // Button Theme
+      // Advanced Button Theme with gradients
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: leafGreen,
           foregroundColor: Colors.white,
-          elevation: 4,
+          elevation: 8,
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 32),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24), // More rounded
+          ),
+          textStyle: buttonFont.copyWith(
+            fontSize: 18,
+            letterSpacing: 1.2,
+          ),
+          shadowColor: leafGreen.withOpacity(0.5),
+        ),
+      ),
+      
+      // Text Button Theme
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: leafGreen,
+          textStyle: buttonFont.copyWith(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      
+      // Outlined Button Theme
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: leafGreen,
+          side: BorderSide(color: leafGreen, width: 2),
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16), // Rounded corners
+            borderRadius: BorderRadius.circular(24),
           ),
-          textStyle: GoogleFonts.poppins(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+          textStyle: buttonFont.copyWith(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
