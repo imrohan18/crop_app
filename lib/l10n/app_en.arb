@@ -40,4 +40,12 @@
   "edit": "Edit",
   "delete": "Delete",
   "confirm": "Confirm"
+  ,
+  "systemDefault": "System default",
+  "languageEnglish": "English",
+  "languageHindi": "Hindi",
+  "languageMarathi": "Marathi",
+  "sevenDayForecast": "7-Day Forecast",
+  "sunny": "Sunny",
+  "cloudy": "Cloudy"
 }

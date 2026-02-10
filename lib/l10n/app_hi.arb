@@ -40,4 +40,12 @@
   "edit": "संपादित करें",
   "delete": "हटाएं",
   "confirm": "पुष्टि करें"
+  ,
+  "systemDefault": "सिस्टम डिफ़ॉल्ट",
+  "languageEnglish": "अंग्रेज़ी",
+  "languageHindi": "हिंदी",
+  "languageMarathi": "मराठी",
+  "sevenDayForecast": "7-दिन का पूर्वानुमान",
+  "sunny": "धूप",
+  "cloudy": "बादल"
 }

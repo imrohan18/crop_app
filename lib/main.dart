@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'l10n/app_localizations.dart';
+import 'providers/locale_provider.dart';
 import 'providers/user_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/welcome_screen.dart';
@@ -14,6 +14,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => LocaleProvider()),
       ],
       child: const CropApp(),
     ),
@@ -25,22 +26,15 @@ class CropApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer2<UserProvider, ThemeProvider>(
-      builder: (context, userProvider, themeProvider, child) {
+    return Consumer3<UserProvider, ThemeProvider, LocaleProvider>(
+      builder: (context, userProvider, themeProvider, localeProvider, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Smart Crop Recommendation',
+          onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
           // Localization setup
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: const [
-            Locale('en'), // English
-            Locale('hi'), // Hindi
-          ],
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: localeProvider.locale,
           // Use the new Farmer-Friendly Theme
           themeMode: themeProvider.themeMode,
           theme: AppTheme.lightTheme,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 import 'login_screen.dart';
 import '../widgets/big_button.dart';
 
@@ -51,6 +51,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
     
     // Start animation after widget builds
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       _controller.forward();
     });
   }
@@ -91,14 +92,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              theme.primaryColor.withOpacity(0.2),
-                              theme.primaryColor.withOpacity(0.1),
+                              theme.primaryColor.withAlpha(51),
+                              theme.primaryColor.withAlpha(26),
                             ],
                           ),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: theme.primaryColor.withOpacity(0.3),
+                              color: theme.primaryColor.withAlpha(77),
                               blurRadius: 20,
                               spreadRadius: 5,
                               offset: const Offset(0, 10),
@@ -124,10 +125,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
               AnimatedBuilder(
                 animation: _controller,
                 builder: (context, child) {
-                  return Transform.translate(
-                    offset: _slideAnimation.offset,
-                    child: Opacity(
-                      opacity: _fadeAnimation.value,
+                  return SlideTransition(
+                    position: _slideAnimation,
+                    child: FadeTransition(
+                      opacity: _fadeAnimation,
                       child: Text(
                         l10n.welcome,
                         style: theme.textTheme.displayLarge?.copyWith(
@@ -159,10 +160,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
               AnimatedBuilder(
                 animation: _controller,
                 builder: (context, child) {
-                  return Transform.translate(
-                    offset: _slideAnimation.offset,
-                    child: Opacity(
-                      opacity: _fadeAnimation.value * 0.9,
+                  return SlideTransition(
+                    position: _slideAnimation,
+                    child: FadeTransition(
+                      opacity: _fadeAnimation,
                       child: Text(
                         l10n.welcomeSubtitle,
                         textAlign: TextAlign.center,
@@ -235,7 +236,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                     width: 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: theme.primaryColor.withOpacity(0.3 + (index * 0.2)),
+                      color: theme.primaryColor.withAlpha(((0.3 + (index * 0.2)) * 255).round()),
                       shape: BoxShape.circle,
                     ),
                   )

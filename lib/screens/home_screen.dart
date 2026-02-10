@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../l10n/app_localizations.dart';
 import '../widgets/farmer_card.dart';
 import 'profile_screen.dart';
-import 'settings_screen.dart';
 import 'soil_input_screen.dart';
 import 'market_screen.dart';
 import 'weather_screen.dart';
@@ -31,26 +31,28 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: _screens[_selectedIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _onItemTapped,
-        destinations: const [
+        destinations: [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
-            label: 'Home',
+            label: l10n.home,
           ),
           NavigationDestination(
             icon: Icon(Icons.storefront_outlined),
             selectedIcon: Icon(Icons.storefront),
-            label: 'Market',
+            label: l10n.market,
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
             selectedIcon: Icon(Icons.person),
-            label: 'Profile',
+            label: l10n.profile,
           ),
         ],
       ),
@@ -103,7 +105,7 @@ class HomeTab extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          Colors.black.withOpacity(0.7),
+                          Colors.black.withAlpha(179),
                         ],
                       ),
                     ),
@@ -136,6 +138,71 @@ class HomeTab extends StatelessWidget {
                   
                   const SizedBox(height: 24),
 
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const SoilInputPage()),
+                      );
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [theme.primaryColor, theme.colorScheme.secondary],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(22),
+                        boxShadow: [
+                          BoxShadow(
+                            color: theme.primaryColor.withAlpha(80),
+                            blurRadius: 16,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            height: 54,
+                            width: 54,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withAlpha(36),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(color: Colors.white.withAlpha(46)),
+                            ),
+                            child: const Icon(Icons.science_rounded, color: Colors.white, size: 30),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Soil Analysis",
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  "Find deficiencies and top 3 crops for your soil.",
+                                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white.withAlpha(217)),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 18),
+
                   // 2. Weather Card (Clickable)
                   GestureDetector(
                     onTap: () {
@@ -158,7 +225,7 @@ class HomeTab extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.blue.withOpacity(0.3),
+                              color: Colors.blue.withAlpha(77),
                               blurRadius: 10,
                               offset: const Offset(0, 5),
                             ),
@@ -216,9 +283,9 @@ class HomeTab extends StatelessWidget {
                     childAspectRatio: 1.0, 
                     children: [
                       FarmerCard(
-                        title: "Improve My Crop",
-                        subtitle: "Check soil",
-                        icon: Icons.grass,
+                        title: "Soil Analysis",
+                        subtitle: "Top 3 crops",
+                        icon: Icons.science_rounded,
                         color: Colors.green[50],
                         onTap: () {
                           Navigator.push(

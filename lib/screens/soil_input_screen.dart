@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../services/api_service.dart';
+import '../services/soil_analysis_service.dart';
 import '../widgets/big_button.dart';
 import '../widgets/plant_loader.dart';
 import 'result_screen.dart';
@@ -17,6 +17,7 @@ class _SoilInputPageState extends State<SoilInputPage> {
   final kCtrl = TextEditingController();
   final tCtrl = TextEditingController();
   final hCtrl = TextEditingController();
+  final mCtrl = TextEditingController();
   final phCtrl = TextEditingController();
 
   bool loading = false;
@@ -65,6 +66,7 @@ class _SoilInputPageState extends State<SoilInputPage> {
                   soilField("Potassium (K)", kCtrl),
                   soilField("Temperature (°C)", tCtrl),
                   soilField("Humidity (%)", hCtrl),
+                  soilField("Soil Moisture (%)", mCtrl),
                   soilField("pH Level", phCtrl),
 
                   const SizedBox(height: 32),
@@ -73,7 +75,13 @@ class _SoilInputPageState extends State<SoilInputPage> {
                     text: "Find Best Crop",
                     icon: Icons.search,
                     onPressed: () async {
-                      if (nCtrl.text.isEmpty || pCtrl.text.isEmpty || kCtrl.text.isEmpty) {
+                      if (nCtrl.text.isEmpty ||
+                          pCtrl.text.isEmpty ||
+                          kCtrl.text.isEmpty ||
+                          tCtrl.text.isEmpty ||
+                          hCtrl.text.isEmpty ||
+                          mCtrl.text.isEmpty ||
+                          phCtrl.text.isEmpty) {
                          ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(content: Text("Please fill all fields")),
                           );
@@ -83,30 +91,31 @@ class _SoilInputPageState extends State<SoilInputPage> {
                       setState(() => loading = true);
 
                       try {
-                        final api = ApiService();
-                        final results = await api.predictCrop(
+                        final sample = SoilSample(
                           n: double.parse(nCtrl.text),
                           p: double.parse(pCtrl.text),
                           k: double.parse(kCtrl.text),
-                          temperature: double.parse(tCtrl.text),
-                          humidity: double.parse(hCtrl.text),
+                          temperatureC: double.parse(tCtrl.text),
+                          humidityPct: double.parse(hCtrl.text),
+                          moisturePct: double.parse(mCtrl.text),
                           ph: double.parse(phCtrl.text),
                         );
 
-                        if (mounted) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ResultPage(results: results),
-                            ),
-                          );
-                        }
+                        final analysis = SoilAnalysisService().analyze(sample);
+
+                        if (!context.mounted) return;
+
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ResultPage(result: analysis),
+                          ),
+                        );
                       } catch (e) {
-                        if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text("Error: $e")),
-                          );
-                        }
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("Invalid input: $e")),
+                        );
                       }
 
                       if (mounted) {

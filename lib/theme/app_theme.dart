@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 class AppTheme {
   // GreenField Color Palette
@@ -18,25 +17,25 @@ class AppTheme {
   static const Color mintGreen = Color(0xFF98FB98);
 
   // Font families
-  static TextStyle get headingFont => GoogleFonts.poppins(
-    fontWeight: FontWeight.bold,
-    letterSpacing: -0.5,
-  );
+  static TextStyle get headingFont => GoogleFonts.manrope(
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.4,
+      );
   
-  static TextStyle get bodyFont => GoogleFonts.inter(
-    fontWeight: FontWeight.normal,
-    letterSpacing: 0.25,
-  );
+  static TextStyle get bodyFont => GoogleFonts.dmSans(
+        fontWeight: FontWeight.normal,
+        letterSpacing: 0.15,
+      );
   
-  static TextStyle get buttonFont => GoogleFonts.roboto(
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.5,
-  );
+  static TextStyle get buttonFont => GoogleFonts.manrope(
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.6,
+      );
   
-  static TextStyle get displayFont => GoogleFonts.playfairDisplay(
-    fontWeight: FontWeight.bold,
-    letterSpacing: -1.0,
-  );
+  static TextStyle get displayFont => GoogleFonts.spaceGrotesk(
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.0,
+      );
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -97,7 +96,7 @@ class AppTheme {
         ),
         bodySmall: bodyFont.copyWith(
           fontSize: 14,
-          color: darkText.withOpacity(0.8),
+          color: darkText.withAlpha(204),
         ),
         labelLarge: buttonFont.copyWith(
           fontSize: 18,
@@ -116,11 +115,7 @@ class AppTheme {
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: GoogleFonts.poppins(
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
-        ),
+        titleTextStyle: headingFont.copyWith(fontSize: 22, color: Colors.white),
       ),
 
       // Advanced Button Theme with gradients
@@ -137,7 +132,7 @@ class AppTheme {
             fontSize: 18,
             letterSpacing: 1.2,
           ),
-          shadowColor: leafGreen.withOpacity(0.5),
+          shadowColor: leafGreen.withAlpha(128),
         ),
       ),
       
@@ -185,10 +180,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: leafGreen, width: 3),
         ),
-        labelStyle: GoogleFonts.poppins(
-          fontSize: 16,
-          color: soilBrown,
-        ),
+        labelStyle: bodyFont.copyWith(fontSize: 16, color: soilBrown),
       ),
 
       // Card Theme
@@ -222,7 +214,7 @@ class AppTheme {
         surface: Color(0xFF1E1E1E),
         onPrimary: Colors.white,
       ),
-      textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
+      textTheme: GoogleFonts.dmSansTextTheme(ThemeData.dark().textTheme),
     );
   }
 }

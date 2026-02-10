@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class MarketScreen extends StatelessWidget {
   const MarketScreen({super.key});
@@ -119,7 +118,7 @@ class MarketScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: _getTrendColor(item['trend']).withOpacity(0.1),
+                        color: _getTrendColor(item['trend']).withAlpha(26),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
