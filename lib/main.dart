@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'l10n/app_localizations.dart';
 import 'providers/locale_provider.dart';
+import 'providers/motion_provider.dart';
 import 'providers/user_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/welcome_screen.dart';
@@ -15,6 +16,7 @@ void main() {
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => LocaleProvider()),
+        ChangeNotifierProvider(create: (_) => MotionProvider()),
       ],
       child: const CropApp(),
     ),
@@ -26,8 +28,8 @@ class CropApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer3<UserProvider, ThemeProvider, LocaleProvider>(
-      builder: (context, userProvider, themeProvider, localeProvider, child) {
+    return Consumer4<UserProvider, ThemeProvider, LocaleProvider, MotionProvider>(
+      builder: (context, userProvider, themeProvider, localeProvider, motionProvider, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,

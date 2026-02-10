@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
+import '../providers/motion_provider.dart';
 import 'login_screen.dart';
 import '../widgets/big_button.dart';
+import '../widgets/agri_card.dart';
+import '../widgets/agri_scaffold.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -52,6 +56,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
     // Start animation after widget builds
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      final media = MediaQuery.maybeOf(context);
+      final reducedSystem = media?.disableAnimations == true;
+      final reducedApp = context.read<MotionProvider>().reduceMotion;
+      if (reducedSystem || reducedApp) {
+        _controller.value = 1;
+        return;
+      }
       _controller.forward();
     });
   }
@@ -67,15 +78,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(),
+    return AgriScaffold(
+      showBack: false,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
               
               // Animated icon with staggered effect
               AnimatedBuilder(
@@ -85,27 +97,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                     scale: _scaleAnimation.value,
                     child: Opacity(
                       opacity: _fadeAnimation.value,
-                      child: Container(
-                        padding: const EdgeInsets.all(30),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              theme.primaryColor.withAlpha(51),
-                              theme.primaryColor.withAlpha(26),
-                            ],
-                          ),
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: theme.primaryColor.withAlpha(77),
-                              blurRadius: 20,
-                              spreadRadius: 5,
-                              offset: const Offset(0, 10),
-                            ),
-                          ],
-                        ),
+                      child: AgriCard(
+                        padding: const EdgeInsets.all(26),
+                        borderColor: theme.colorScheme.primary.withAlpha(60),
                         child: Icon(
                           Icons.agriculture,
                           size: 120,
@@ -129,59 +123,50 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                     position: _slideAnimation,
                     child: FadeTransition(
                       opacity: _fadeAnimation,
-                      child: Text(
-                        l10n.welcome,
-                        style: theme.textTheme.displayLarge?.copyWith(
-                          fontSize: 42,
-                          foreground: Paint()
-                            ..shader = LinearGradient(
-                              colors: [
-                                theme.primaryColor,
-                                theme.colorScheme.secondary,
-                              ],
-                            ).createShader(
-                              const Rect.fromLTWH(0.0, 0.0, 300.0, 70.0),
-                            ),
+                      child: AgriCard(
+                        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+                        child: Column(
+                          children: [
+                            Text(
+                              l10n.welcome,
+                              style: theme.textTheme.displayLarge?.copyWith(
+                                fontSize: 42,
+                                foreground: Paint()
+                                  ..shader = LinearGradient(
+                                    colors: [
+                                      theme.primaryColor,
+                                      theme.colorScheme.secondary,
+                                    ],
+                                  ).createShader(
+                                    const Rect.fromLTWH(0.0, 0.0, 300.0, 70.0),
+                                  ),
+                              ),
+                              textAlign: TextAlign.center,
+                            )
+                                .animate()
+                                .fadeIn(duration: 800.ms, delay: 200.ms)
+                                .slideY(begin: 0.3, end: 0, duration: 800.ms, delay: 200.ms)
+                                .shimmer(duration: 1200.ms, delay: 800.ms),
+                            const SizedBox(height: 12),
+                            Text(
+                              l10n.welcomeSubtitle,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                fontSize: 20,
+                                color: theme.colorScheme.secondary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            )
+                                .animate()
+                                .fadeIn(duration: 800.ms, delay: 400.ms)
+                                .slideY(begin: 0.2, end: 0, duration: 800.ms, delay: 400.ms),
+                          ],
                         ),
-                        textAlign: TextAlign.center,
-                      )
-                          .animate()
-                          .fadeIn(duration: 800.ms, delay: 200.ms)
-                          .slideY(begin: 0.3, end: 0, duration: 800.ms, delay: 200.ms)
-                          .shimmer(duration: 1200.ms, delay: 800.ms),
+                      ),
                     ),
                   );
                 },
               ),
-              
-              const SizedBox(height: 16),
-              
-              // Animated subtitle
-              AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  return SlideTransition(
-                    position: _slideAnimation,
-                    child: FadeTransition(
-                      opacity: _fadeAnimation,
-                      child: Text(
-                        l10n.welcomeSubtitle,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          fontSize: 20,
-                          color: theme.colorScheme.secondary,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      )
-                          .animate()
-                          .fadeIn(duration: 800.ms, delay: 400.ms)
-                          .slideY(begin: 0.2, end: 0, duration: 800.ms, delay: 400.ms),
-                    ),
-                  );
-                },
-              ),
-              
-              const Spacer(),
               
               // Animated button with pulse effect
               AnimatedBuilder(
@@ -246,7 +231,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                       .shimmer(duration: 600.ms, delay: (1400 + index * 200).ms);
                 }),
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

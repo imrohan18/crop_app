@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/user_provider.dart';
+import 'settings_screen.dart';
 import 'welcome_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -50,8 +51,7 @@ class ProfileScreen extends StatelessWidget {
               _buildProfileOption(context, "Edit Profile", Icons.edit),
               _buildProfileOption(context, "Farm Details", Icons.landscape),
               _buildProfileOption(context, "Settings", Icons.settings, onTap: () {
-                 // Navigate to settings if it exists, or show snackbar
-                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Settings coming soon")));
+                 Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
               }),
               _buildProfileOption(context, "Help & Support", Icons.help_outline),
               

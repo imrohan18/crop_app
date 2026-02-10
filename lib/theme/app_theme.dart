@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../design/agri_palette.dart';
 
 class AppTheme {
   // GreenField Color Palette
@@ -40,37 +41,36 @@ class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      primaryColor: leafGreen,
-      scaffoldBackgroundColor: warmWhite,
-      colorScheme: const ColorScheme.light(
-        primary: leafGreen,
-        secondary: soilBrown,
-        tertiary: sunYellow,
-        surface: warmWhite,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-        onSurface: darkText,
+      primaryColor: AgriPalette.green800,
+      scaffoldBackgroundColor: AgriPalette.surfaceWarm,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AgriPalette.green800,
+        primary: AgriPalette.green800,
+        secondary: AgriPalette.earth500,
+        tertiary: AgriPalette.earth700,
+        surface: AgriPalette.surfaceWarm,
+        brightness: Brightness.light,
       ),
       
       // Typography with advanced fonts
       textTheme: TextTheme(
         displayLarge: displayFont.copyWith(
           fontSize: 48,
-          color: leafGreen,
+          color: AgriPalette.green800,
           height: 1.1,
         ),
         displayMedium: displayFont.copyWith(
           fontSize: 36,
-          color: soilBrown,
+          color: AgriPalette.earth700,
           height: 1.2,
         ),
         headlineLarge: headingFont.copyWith(
           fontSize: 32,
-          color: leafGreen,
+          color: AgriPalette.green800,
         ),
         headlineMedium: headingFont.copyWith(
           fontSize: 28,
-          color: soilBrown,
+          color: AgriPalette.earth700,
         ),
         headlineSmall: headingFont.copyWith(
           fontSize: 24,
@@ -111,17 +111,17 @@ class AppTheme {
 
       // AppBar Theme
       appBarTheme: AppBarTheme(
-        backgroundColor: leafGreen,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
+        foregroundColor: darkText,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: headingFont.copyWith(fontSize: 22, color: Colors.white),
+        titleTextStyle: headingFont.copyWith(fontSize: 20, color: darkText),
       ),
 
       // Advanced Button Theme with gradients
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: leafGreen,
+          backgroundColor: AgriPalette.green800,
           foregroundColor: Colors.white,
           elevation: 8,
           padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 32),
@@ -132,14 +132,14 @@ class AppTheme {
             fontSize: 18,
             letterSpacing: 1.2,
           ),
-          shadowColor: leafGreen.withAlpha(128),
+          shadowColor: AgriPalette.green800.withAlpha(90),
         ),
       ),
       
       // Text Button Theme
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: leafGreen,
+          foregroundColor: AgriPalette.green800,
           textStyle: buttonFont.copyWith(
             fontSize: 16,
             fontWeight: FontWeight.w600,
@@ -150,8 +150,8 @@ class AppTheme {
       // Outlined Button Theme
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: leafGreen,
-          side: BorderSide(color: leafGreen, width: 2),
+          foregroundColor: AgriPalette.green800,
+          side: BorderSide(color: AgriPalette.green800, width: 2),
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
@@ -166,7 +166,7 @@ class AppTheme {
       // Input Decoration Theme
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: Colors.white.withAlpha(240),
         contentPadding: const EdgeInsets.all(20), // Large touch area
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -178,7 +178,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: leafGreen, width: 3),
+          borderSide: const BorderSide(color: AgriPalette.green800, width: 3),
         ),
         labelStyle: bodyFont.copyWith(fontSize: 16, color: soilBrown),
       ),
@@ -196,7 +196,7 @@ class AppTheme {
       // Icon Theme
       iconTheme: const IconThemeData(
         size: 28,
-        color: leafGreen,
+        color: AgriPalette.green800,
       ),
     );
   }
@@ -206,13 +206,14 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      primaryColor: leafGreen,
-      scaffoldBackgroundColor: const Color(0xFF121212),
-      colorScheme: const ColorScheme.dark(
-        primary: leafGreen,
-        secondary: sunYellow,
-        surface: Color(0xFF1E1E1E),
-        onPrimary: Colors.white,
+      primaryColor: AgriPalette.green500,
+      scaffoldBackgroundColor: AgriPalette.surfaceDark,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AgriPalette.green500,
+        brightness: Brightness.dark,
+        primary: AgriPalette.green500,
+        secondary: AgriPalette.earth400,
+        surface: const Color(0xFF121A16),
       ),
       textTheme: GoogleFonts.dmSansTextTheme(ThemeData.dark().textTheme),
     );
